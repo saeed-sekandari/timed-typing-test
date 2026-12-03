@@ -1,0 +1,193 @@
+/* Make sizing easier to control on every element. */
+* {
+    box-sizing: border-box;
+}
+
+
+/* Use the same font and spacing for the main controls. */
+body,
+button,
+textarea {
+    font-family: "Source Sans Pro", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+
+/* General page styling. */
+body {
+    margin: 0;
+    color: #172033;
+    background: #f5f7fa;
+}
+
+
+/* Header styling. */
+.masthead {
+    padding: 1em 2em;
+    color: white;
+    background-color: #0d1b2e;
+}
+
+.masthead h1 {
+    margin: 0;
+    text-align: center;
+}
+
+
+/* Introduction area styling. */
+.intro {
+    padding: 2em;
+    color: white;
+    background-color: #429890;
+}
+
+.intro p,
+.test-area {
+    width: min(100% - 2rem, 650px);
+    margin: 0 auto;
+}
+
+
+/* Main typing-test area. */
+.test-area {
+    padding: 1.5rem 0 4rem;
+}
+
+
+/* The paragraph the user must copy. */
+#origin-text {
+    margin: 1em 0;
+    padding: 1em 1em 0;
+    background-color: #ededed;
+}
+
+#origin-text p {
+    margin: 0;
+    padding-bottom: 1em;
+}
+
+
+/*
+ * The border changes color while the user types:
+ * Grey = not started
+ * Blue = correct typing
+ * Orange = typing error
+ * Green = completed test
+ */
+.test-wrapper {
+    border: 10px solid grey;
+    border-radius: 10px;
+    transition: border-color 0.2s ease;
+}
+
+
+/* Blue means the user's typing is correct so far. */
+.test-wrapper.correct {
+    border-color: #1677d2;
+}
+
+
+/* Orange means the user made a typing error. */
+.test-wrapper.incorrect {
+    border-color: #e95d0f;
+}
+
+
+/* Green means the entire test was completed correctly. */
+.test-wrapper.complete {
+    border-color: #2e9d50;
+}
+
+
+/* Make the text area fill the typing box. */
+.test-wrapper textarea {
+    display: block;
+    width: 100%;
+    resize: vertical;
+}
+
+
+/* Status message below the typing box. */
+.status {
+    min-height: 1.5em;
+    font-weight: bold;
+}
+
+
+/* WPM and error information. */
+.metrics,
+.meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1em;
+}
+
+
+/* Timer appearance. */
+.timer {
+    font-size: 3em;
+    font-weight: bold;
+}
+
+
+/* Start Over button. */
+#reset {
+    padding: 0.5em 1em;
+    color: #e95d0f;
+    font-size: 1.2em;
+    font-weight: bold;
+    background-color: white;
+    border: 8px solid #e95d0f;
+    cursor: pointer;
+}
+
+#reset:hover {
+    color: white;
+    background-color: #e95d0f;
+}
+
+
+/* Saved scores section. */
+.scores {
+    margin-top: 2rem;
+    padding: 1rem 1.5rem;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.scores h2 {
+    margin-top: 0;
+}
+
+
+/*
+ * PRESENTATION TOPIC #16: RESPONSIVE DESIGN
+ *
+ * When the screen is 600 pixels wide or smaller,
+ * the layout changes to fit phones and small screens.
+ */
+@media (max-width: 600px) {
+    .masthead,
+    .intro {
+        padding: 1rem;
+    }
+
+    .masthead h1 {
+        font-size: 1.7rem;
+    }
+
+    .test-area {
+        width: min(100% - 1rem, 650px);
+    }
+
+    .timer {
+        font-size: 2.2em;
+    }
+
+    #reset {
+        width: 100%;
+    }
+}
